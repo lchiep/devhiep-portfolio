@@ -1,4 +1,6 @@
 import { useState } from "react"
+import { FaInbox, FaTrashAlt } from "react-icons/fa"
+import "./AdminTable.css"
 
 const AdminTable = ({ contacts, onDelete }) => {
   const [deletingId, setDeletingId] = useState(null)
@@ -7,59 +9,57 @@ const AdminTable = ({ contacts, onDelete }) => {
   // EMPTY STATE
   // ========================
   if (!contacts || contacts.length === 0) {
-    return <h3 style={{ marginTop: "20px" }}>No contacts found.</h3>
+    return (
+      <div className="admin-empty">
+        <FaInbox />
+        <p>No contacts found.</p>
+      </div>
+    )
   }
 
   // ========================
   // RENDER TABLE
   // ========================
   return (
-    <table
-      border="1"
-      cellPadding="10"
-      style={{ marginTop: "20px", width: "100%" }}
-    >
-      <thead>
-        <tr>
-          <th width="20%">Name</th>
-          <th width="25%">Email</th>
-          <th>Message</th>
-          <th width="15%">Action</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        {contacts.map((item) => (
-          <tr key={item.id}>
-            <td>{item.name}</td>
-            <td>{item.email}</td>
-            <td>{item.message}</td>
-            <td>
-              <button
-                disabled={deletingId === item.id}
-                onClick={async () => {
-                  try {
-                    setDeletingId(item.id)
-                    await onDelete(item.id)
-                  } finally {
-                    setDeletingId(null)
-                  }
-                }}
-                style={{
-                  background: deletingId === item.id ? "#ccc" : "#e74c3c",
-                  color: "#fff",
-                  border: "none",
-                  padding: "6px 12px",
-                  cursor: deletingId === item.id ? "not-allowed" : "pointer"
-                }}
-              >
-                {deletingId === item.id ? "Deleting..." : "Delete"}
-              </button>
-            </td>
+    <div className="admin-table-wrap">
+      <table className="admin-table">
+        <thead>
+          <tr>
+            <th className="col-name">Name</th>
+            <th className="col-email">Email</th>
+            <th className="col-message">Message</th>
+            <th className="col-action">Action</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+
+        <tbody>
+          {contacts.map((item) => (
+            <tr key={item.id}>
+              <td className="cell-name">{item.name}</td>
+              <td className="cell-email">{item.email}</td>
+              <td className="cell-message">{item.message}</td>
+              <td className="col-action">
+                <button
+                  className="admin-delete-btn"
+                  disabled={deletingId === item.id}
+                  onClick={async () => {
+                    try {
+                      setDeletingId(item.id)
+                      await onDelete(item.id)
+                    } finally {
+                      setDeletingId(null)
+                    }
+                  }}
+                >
+                  <FaTrashAlt />
+                  {deletingId === item.id ? "Deleting..." : "Delete"}
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 

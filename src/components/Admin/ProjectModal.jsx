@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
+import { FaTimes } from "react-icons/fa"
+import { getImageUrl } from "../../utils/image"
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+const EMPTY_FORM = { title: "", description: "", category: "" }
 
 const ProjectModal = ({
   isOpen,
@@ -9,22 +11,17 @@ const ProjectModal = ({
   editingProject,
   loading
 }) => {
-  const [form, setForm] = useState({
-    title: "",
-    description: "",
-    category: ""
-  })
-
+  const [form, setForm] = useState(EMPTY_FORM)
   const [imageFile, setImageFile] = useState(null)
-  const [preview, setPreview] = useState(null)
+  const [preview, setPreview] = useState("")
 
   useEffect(() => {
     if (!isOpen) return
 
     if (!editingProject) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
-      setForm({ title: "", description: "", category: "" })
-      setPreview(null)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setForm(EMPTY_FORM)
+      setPreview("")
       setImageFile(null)
       return
     }
@@ -34,13 +31,8 @@ const ProjectModal = ({
       description: editingProject.description || "",
       category: editingProject.category || ""
     })
-
-    // ✅ QUAN TRỌNG: KHÔNG GHÉP /uploads LẦN 2
-    setPreview(
-      editingProject.image
-        ? `${API_URL}${editingProject.image}`
-        : null
-    )
+    setPreview(getImageUrl(editingProject.image))
+    setImageFile(null)
   }, [editingProject, isOpen])
 
   if (!isOpen) return null
@@ -76,31 +68,76 @@ const ProjectModal = ({
   }
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-box">
-        <h3>{editingProject ? "Edit Project" : "Add Project"}</h3>
+    <div className="admin-modal-overlay" onClick={loading ? undefined : onClose}>
+      <div className="admin-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="admin-modal-header">
+          <h3>{editingProject ? "Edit project" : "New project"}</h3>
+          <button
+            type="button"
+            className="admin-modal-close"
+            onClick={onClose}
+            disabled={loading}
+            aria-label="Close"
+          >
+            <FaTimes />
+          </button>
+        </div>
 
-        <form onSubmit={handleSubmit}>
-          <input name="title" value={form.title} onChange={handleChange} required />
-          <input name="category" value={form.category} onChange={handleChange} required />
-          <textarea name="description" value={form.description} onChange={handleChange} required />
+        <form className="admin-form" onSubmit={handleSubmit}>
+          <label>
+            Title
+            <input name="title" value={form.title} onChange={handleChange} required />
+          </label>
 
-          <input type="file" accept="image/*" onChange={handleImageChange} />
+          <label>
+            Category
+            <input
+              name="category"
+              value={form.category}
+              onChange={handleChange}
+              list="project-categories"
+              required
+            />
+            <datalist id="project-categories">
+              <option value="Fullstack" />
+              <option value="Frontend" />
+              <option value="Backend" />
+              <option value="React" />
+              <option value="Web" />
+            </datalist>
+          </label>
+
+          <label>
+            Description
+            <textarea
+              name="description"
+              rows={4}
+              value={form.description}
+              onChange={handleChange}
+              required
+            />
+          </label>
+
+          <label>
+            Cover image
+            <input type="file" accept="image/*" onChange={handleImageChange} />
+          </label>
 
           {preview && (
-            <img
-              src={preview}
-              alt="preview"
-              style={{ width: "100%", height: 160, objectFit: "cover", marginTop: 10 }}
-            />
+            <img className="admin-preview" src={preview} alt="Preview" />
           )}
 
-          <div style={{ marginTop: 12 }}>
-            <button type="submit" disabled={loading}>
-              {loading ? "Saving..." : editingProject ? "Update" : "Create"}
-            </button>
-            <button type="button" onClick={onClose} disabled={loading}>
+          <div className="admin-form-actions">
+            <button
+              type="button"
+              className="admin-btn-ghost"
+              onClick={onClose}
+              disabled={loading}
+            >
               Cancel
+            </button>
+            <button type="submit" className="admin-btn-primary" disabled={loading}>
+              {loading ? "Saving..." : editingProject ? "Update" : "Create"}
             </button>
           </div>
         </form>

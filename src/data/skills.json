@@ -1,26 +1,188 @@
 [
   {
     "id": 1,
+    "name": "React.js",
+    "level": "Intermediate",
+    "type": "frontend"
+  },
+  {
+    "id": 2,
+    "name": "Next.js",
+    "level": "Intermediate",
+    "type": "frontend"
+  },
+  {
+    "id": 3,
+    "name": "TypeScript",
+    "level": "Intermediate",
+    "type": "frontend"
+  },
+  {
+    "id": 4,
+    "name": "JavaScript",
+    "level": "Intermediate",
+    "type": "frontend"
+  },
+  {
+    "id": 5,
+    "name": "Tailwind CSS",
+    "level": "Intermediate",
+    "type": "frontend"
+  },
+  {
+    "id": 6,
+    "name": "TanStack Query",
+    "level": "Intermediate",
+    "type": "frontend"
+  },
+  {
+    "id": 7,
+    "name": "React Hook Form",
+    "level": "Intermediate",
+    "type": "frontend"
+  },
+  {
+    "id": 8,
+    "name": "Zod",
+    "level": "Intermediate",
+    "type": "frontend"
+  },
+  {
+    "id": 9,
     "name": "Node.js",
     "level": "Intermediate",
     "type": "backend"
   },
   {
-    "id": 2,
+    "id": 10,
     "name": "Express.js",
     "level": "Intermediate",
     "type": "backend"
   },
   {
-    "id": 3,
+    "id": 11,
+    "name": "REST API",
+    "level": "Intermediate",
+    "type": "backend"
+  },
+  {
+    "id": 12,
+    "name": "Axios",
+    "level": "Intermediate",
+    "type": "backend"
+  },
+  {
+    "id": 13,
+    "name": "JWT",
+    "level": "Intermediate",
+    "type": "backend"
+  },
+  {
+    "id": 14,
+    "name": "Supabase",
+    "level": "Intermediate",
+    "type": "database"
+  },
+  {
+    "id": 15,
+    "name": "Java",
+    "level": "Basic",
+    "type": "backend"
+  },
+  {
+    "id": 16,
+    "name": "PostgreSQL",
+    "level": "Intermediate",
+    "type": "database"
+  },
+  {
+    "id": 17,
     "name": "MongoDB",
     "level": "Basic",
     "type": "database"
   },
   {
-    "id": 4,
-    "name": "REST API",
+    "id": 18,
+    "name": "SQL",
+    "level": "Basic",
+    "type": "database"
+  },
+  {
+    "id": 19,
+    "name": "Claude",
     "level": "Intermediate",
-    "type": "backend"
+    "type": "ai"
+  },
+  {
+    "id": 20,
+    "name": "ChatGPT",
+    "level": "Intermediate",
+    "type": "ai"
+  },
+  {
+    "id": 21,
+    "name": "Gemini",
+    "level": "Intermediate",
+    "type": "ai"
+  },
+  {
+    "id": 22,
+    "name": "Perplexity",
+    "level": "Intermediate",
+    "type": "ai"
+  },
+  {
+    "id": 23,
+    "name": "n8n",
+    "level": "Intermediate",
+    "type": "automation"
+  },
+  {
+    "id": 24,
+    "name": "LLM APIs",
+    "level": "Intermediate",
+    "type": "ai"
+  },
+  {
+    "id": 25,
+    "name": "Prompt Engineering",
+    "level": "Intermediate",
+    "type": "ai"
+  },
+  {
+    "id": 26,
+    "name": "Git",
+    "level": "Intermediate",
+    "type": "tools"
+  },
+  {
+    "id": 27,
+    "name": "GitHub Actions",
+    "level": "Intermediate",
+    "type": "tools"
+  },
+  {
+    "id": 28,
+    "name": "Postman",
+    "level": "Intermediate",
+    "type": "tools"
+  },
+  {
+    "id": 29,
+    "name": "Vercel",
+    "level": "Intermediate",
+    "type": "tools"
+  },
+  {
+    "id": 30,
+    "name": "Render",
+    "level": "Intermediate",
+    "type": "tools"
+  },
+  {
+    "id": 31,
+    "name": "Neon",
+    "level": "Intermediate",
+    "type": "database"
   }
 ]

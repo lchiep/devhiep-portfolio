@@ -7,6 +7,8 @@ import { LanguageContext } from "../../context/LanguageContext"
 import vn from "../../i18n/vn.json"
 import en from "../../i18n/en.json"
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+
 const About = () => {
   const { lang } = useContext(LanguageContext)
   const t = lang === "vn" ? vn : en
@@ -36,11 +38,11 @@ const About = () => {
           <ul className="about-list">
             <li>🚀 {t.aboutItem1}</li>
             <li>⚙️ {t.aboutItem2}</li>
-            <li>📚 {t.aboutItem3}</li>
+            <li>🤖 {t.aboutItem3}</li>
           </ul>
 
           <div className="about-actions">
-            <a href="#" className="btn-outline">
+            <a href={`${API_URL}/api/cv`} className="btn-outline">
               <FaDownload /> {t.downloadCV}
             </a>
           </div>

@@ -18,7 +18,7 @@ function Timeline() {
 
       <div className="timeline">
         {t.timeline.map((item, index) => (
-          <div className="timeline-item" key={index}>
+          <div className={`timeline-item ${index % 2 === 0 ? "left" : "right"}`} key={index}>
             <div className="timeline-dot" />
             <div className="timeline-content">
               <span className="timeline-year">{item.year}</span>

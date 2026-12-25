@@ -11,16 +11,71 @@ import {
   Database,
   Globe,
   Code,
-  Cpu
+  Cpu,
+  Atom,
+  Layout,
+  FileCode,
+  Wind,
+  Layers,
+  ShieldCheck,
+  Send,
+  KeyRound,
+  Table,
+  Coffee,
+  GitBranch,
+  Play,
+  Cloud,
+  Brain,
+  Bot,
+  Sparkles,
+  Search,
+  Workflow,
+  Wand2,
+  Blocks
 } from "lucide-react"
 
 const iconMap = {
+  "React.js": Atom,
+  "Next.js": Layout,
+  "TypeScript": FileCode,
+  "JavaScript": Code,
+  "Tailwind CSS": Wind,
+  "TanStack Query": Layers,
+  "React Hook Form": Blocks,
+  "Zod": ShieldCheck,
   "Node.js": Server,
   "Express.js": Cpu,
-  "MongoDB": Database,
   "REST API": Globe,
-  "JavaScript": Code
+  "Axios": Send,
+  "JWT": KeyRound,
+  "Supabase": Database,
+  "Java": Coffee,
+  "PostgreSQL": Database,
+  "MongoDB": Database,
+  "Neon": Database,
+  "SQL": Table,
+  "Claude": Brain,
+  "ChatGPT": Bot,
+  "Gemini": Sparkles,
+  "Perplexity": Search,
+  "n8n": Workflow,
+  "LLM APIs": Cpu,
+  "Prompt Engineering": Wand2,
+  "Git": GitBranch,
+  "GitHub Actions": Play,
+  "Postman": Send,
+  "Vercel": Cloud,
+  "Render": Cloud
 }
+
+const groups = [
+  { key: "frontend", label: "Frontend" },
+  { key: "backend", label: "Backend & API" },
+  { key: "database", label: "Database" },
+  { key: "ai", label: "AI" },
+  { key: "automation", label: "Automation" },
+  { key: "tools", label: "Tools" }
+]
 
 const Skills = () => {
   const { lang } = useContext(LanguageContext)
@@ -35,27 +90,35 @@ const Skills = () => {
         <span className="skills-icon">💡</span>
       </div>
 
-      {/* GRID */}
-      <div className="skills-grid">
-        {skills.map(skill => {
-          const Icon = iconMap[skill.name]
+      {groups.map(group => {
+        const items = skills.filter(skill => skill.type === group.key)
+        if (items.length === 0) return null
 
-          return (
-            <div key={skill.id} className="skill-card">
-              <div className="skill-glow" />
+        return (
+          <div key={group.key} className="skill-group">
+            <h3 className="skill-group-title">{group.label}</h3>
 
-              {Icon && (
-                <div className="skill-icon">
-                  <Icon size={28} />
-                </div>
-              )}
+            <div className="skills-grid">
+              {items.map(skill => {
+                const Icon = iconMap[skill.name] || Code
 
-              <h3 className="skill-name">{skill.name}</h3>
-              <p className="skill-level">{skill.level}</p>
+                return (
+                  <div key={skill.id} className="skill-card">
+                    <div className="skill-glow" />
+
+                    <div className="skill-icon">
+                      <Icon size={24} />
+                    </div>
+
+                    <h4 className="skill-name">{skill.name}</h4>
+                    <p className="skill-level">{skill.level}</p>
+                  </div>
+                )
+              })}
             </div>
-          )
-        })}
-      </div>
+          </div>
+        )
+      })}
     </section>
   )
 }

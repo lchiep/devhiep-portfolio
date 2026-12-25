@@ -5,7 +5,6 @@ import Admin from "./pages/Admin"
 import Login from "./pages/Login"
 
 import ProtectedRoute from "./components/ProtectedRoute"
-import AdminProjects from "./components/Admin/AdminProjects" // <-- QUAN TRỌNG
 
 function App() {
   return (
@@ -26,12 +25,12 @@ function App() {
           }
         />
 
-        {/* Admin Projects CRUD */}
+        {/* Admin Projects: mở thẳng tab Projects của dashboard */}
         <Route
           path="/admin/projects"
           element={
             <ProtectedRoute>
-              <AdminProjects />
+              <Admin initialTab="projects" />
             </ProtectedRoute>
           }
         />

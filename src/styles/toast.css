@@ -1,0 +1,62 @@
+/* TOAST - gọn, góc dưới phải */
+.Toastify__toast-container {
+  width: 280px;
+  max-width: calc(100vw - 24px);
+  padding: 0 12px 12px 0;
+}
+
+.Toastify__toast {
+  min-height: 0;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: rgba(15, 5, 30, 0.95);
+  color: #e9d5ff;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(168, 85, 247, 0.2);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.Toastify__toast-body {
+  padding: 0;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.Toastify__toast-icon {
+  width: 18px;
+  margin-inline-end: 8px;
+}
+
+.Toastify__toast--success .Toastify__toast-icon svg { fill: #4ade80; }
+.Toastify__toast--error .Toastify__toast-icon svg { fill: #f87171; }
+.Toastify__toast--info .Toastify__toast-icon svg { fill: #c084fc; }
+.Toastify__toast--warning .Toastify__toast-icon svg { fill: #fbbf24; }
+
+.Toastify__close-button {
+  color: #c4b5fd;
+  opacity: 0.6;
+  align-self: center;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1;
+}
+
+.Toastify__close-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+.Toastify__progress-bar {
+  height: 2px;
+  background: linear-gradient(90deg, #a855f7, #d8b4fe);
+}
+
+.Toastify__progress-bar--success,
+.Toastify__progress-bar--error,
+.Toastify__progress-bar--info,
+.Toastify__progress-bar--warning {
+  background: linear-gradient(90deg, #a855f7, #d8b4fe);
+}

@@ -33,19 +33,23 @@ const Projects = () => {
 
       {/* TITLE */}
       <div className="projects-title-wrapper">
-        <span className="projects-icon">🚀</span>
-        <h2 className="projects-title">
-          {t.projectsTitle || "Projects"}
-        </h2>
-        <span className="projects-icon">🚀</span>
+        <div className="projects-title-row">
+          <span className="projects-icon">🚀</span>
+          <h2 className="projects-title">
+            {t.projectsTitle || "Projects"}
+          </h2>
+          <span className="projects-icon">🚀</span>
+        </div>
+        <div className="projects-underline" />
       </div>
 
       {/* GRID */}
       <div className="projects-grid">
-        {projects.map(project => (
+        {projects.map((project, i) => (
           <ProjectCard
             key={project.id}
             project={project}
+            index={i}
             onClick={() => setSelectedProject(project)}
           />
         ))}

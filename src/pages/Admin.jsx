@@ -1,15 +1,20 @@
 import { useEffect, useState, useCallback } from "react"
 import { useNavigate } from "react-router-dom"
 import { toast } from "react-toastify"
+import { FaExternalLinkAlt, FaSignOutAlt } from "react-icons/fa"
 
 import AdminTable from "../components/AdminTable"
+import AdminProjects from "../components/Admin/AdminProjects"
+import AdminCv from "../components/Admin/AdminCv"
 import LoadingSpinner from "../components/ui/LoadingSpinner"
+import "./Admin.css"
 
 import api from "../utils/api"
 import { isTokenValid } from "../utils/auth"
 import { logout } from "../utils/logout"
 
-const Admin = () => {
+const Admin = ({ initialTab = "contacts" }) => {
+  const [tab, setTab] = useState(initialTab)
   const [contacts, setContacts] = useState([])
   const [loading, setLoading] = useState(false)
 
@@ -66,31 +71,73 @@ const Admin = () => {
 
   // ========================
   return (
-    <div style={{ padding: "50px" }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <h2>Admin Dashboard</h2>
-
-        <button onClick={logout}>
-          Logout
-        </button>
-      </div>
-
-      {loading ? (
-        <div style={{ marginTop: 40 }}>
-          <LoadingSpinner size={32} />
+    <div className="admin-page">
+      <header className="admin-header">
+        <div className="admin-title-group">
+          <h2 className="admin-title">Admin Dashboard</h2>
+          <p className="admin-subtitle">
+            {tab === "contacts" ? "Contact messages" : "Portfolio projects"}
+            {tab === "contacts" && !loading && (
+              <span className="admin-count">{contacts.length}</span>
+            )}
+          </p>
         </div>
-      ) : (
-        <AdminTable
-          contacts={contacts}
-          onDelete={deleteContact}
-        />
-      )}
+
+        <div className="admin-header-actions">
+          <a
+            className="admin-view-site"
+            href="/"
+            onClick={() => sessionStorage.setItem("fromAdmin", "1")}
+          >
+            <FaExternalLinkAlt />
+            View site
+          </a>
+
+          <button className="admin-logout" onClick={logout}>
+            <FaSignOutAlt />
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <AdminCv />
+
+      <nav className={`admin-tabs ${tab}`} role="tablist">
+        <span className="admin-tabs-thumb" aria-hidden="true" />
+        <button
+          role="tab"
+          aria-selected={tab === "contacts"}
+          className={`admin-tab ${tab === "contacts" ? "active" : ""}`}
+          onClick={() => setTab("contacts")}
+        >
+          Contacts
+        </button>
+        <button
+          role="tab"
+          aria-selected={tab === "projects"}
+          className={`admin-tab ${tab === "projects" ? "active" : ""}`}
+          onClick={() => setTab("projects")}
+        >
+          Projects
+        </button>
+      </nav>
+
+      <section className="admin-card">
+        {tab === "contacts" ? (
+          loading ? (
+            <div className="admin-loading">
+              <LoadingSpinner size={32} />
+            </div>
+          ) : (
+            <AdminTable
+              contacts={contacts}
+              onDelete={deleteContact}
+            />
+          )
+        ) : (
+          <AdminProjects />
+        )}
+      </section>
     </div>
   )
 }

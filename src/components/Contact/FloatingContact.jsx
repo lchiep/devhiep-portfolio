@@ -1,6 +1,5 @@
 import { useState } from "react"
-import { FaComments } from "react-icons/fa"
-import Contact from "./Contact"
+import Chatbot from "../Chatbot/Chatbot"
 import "./FloatingContact.css"
 
 const FloatingContact = () => {
@@ -12,11 +11,11 @@ const FloatingContact = () => {
         className="floating-contact-btn"
         onClick={() => setOpen(true)}
       >
-        <FaComments size={26} />
+        <img src="/chatbot-icon.png" alt="Chatbot" className="floating-chat-icon" />
       </div>
 
       {open && (
-        <Contact onClose={() => setOpen(false)} />
+        <Chatbot onClose={() => setOpen(false)} />
       )}
     </>
   )

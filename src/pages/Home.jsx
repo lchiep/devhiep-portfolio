@@ -6,10 +6,12 @@ import FloatingContact from "../components/Contact/FloatingContact"
 import Footer from "../components/Footer/Footer"
 import About from "../components/About/About"
 import Timeline from "../components/Timeline/Timeline"
+import RoleModal from "../components/RoleModal/RoleModal"
 
 function Home() {
   return (
     <>
+      <RoleModal />
       <Navbar />
       <Hero />
       <About />

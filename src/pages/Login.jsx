@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import "./Login.css"
 
 const API_URL = import.meta.env.VITE_API_URL
@@ -20,7 +20,7 @@ const Login = () => {
 
   useEffect(() => {
     const token = localStorage.getItem("token")
-    if (token) navigate("/")
+    if (token) navigate("/admin", { replace: true })
   }, [navigate])
 
   const handleSubmit = async (e) => {
@@ -50,7 +50,7 @@ const Login = () => {
       }
 
       localStorage.setItem("token", data.token)
-      navigate("/", { replace: true })
+      navigate("/admin", { replace: true })
     } catch (err) {
       console.error(err)
       setError("Cannot connect to server. Please try again.")
@@ -151,6 +151,7 @@ const Login = () => {
         </form>
 
         <p className="login-footer">DevHiep Portfolio © {new Date().getFullYear()}</p>
+        <Link to="/" className="login-back">← Quay lại</Link>
       </div>
     </div>
   )

@@ -10,11 +10,15 @@
 }
 
 .modal-content {
-  width: 520px;
-  max-width: 90%;
+  width: 960px;
+  max-width: 92%;
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.35) transparent;
   background: #0b0218;
   border-radius: 16px;
-  padding: 24px;
+  padding: 32px;
   position: relative;
   border: 1px solid rgba(168, 85, 247, 0.4);
   box-shadow: 0 0 40px rgba(168, 85, 247, 0.25);
@@ -39,13 +43,42 @@
 }
 
 .modal-title {
-  font-size: 26px;
-  margin-bottom: 10px;
+  font-size: 30px;
+  margin-bottom: 12px;
 }
 
 .modal-desc {
   color: #cbd5e1;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.modal-section {
+  margin-top: 24px;
+}
+
+.modal-section h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #e9d5ff;
+  margin-bottom: 10px;
+  padding-left: 10px;
+  border-left: 3px solid #a855f7;
+}
+
+.modal-section ul {
+  padding-left: 22px;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.modal-section li {
+  margin-bottom: 8px;
+}
+
+.modal-section p {
+  color: #cbd5e1;
+  line-height: 1.7;
 }
 
 .modal-stack {
@@ -73,6 +106,85 @@
   color: #a855f7;
   text-decoration: none;
   font-weight: 600;
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.35);
+  border-radius: 6px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.6);
+}
+
+.modal-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.modal-gallery figure {
+  margin: 0;
+}
+
+.modal-gallery img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.modal-gallery figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #cbd5e1;
+  opacity: 0.85;
+}
+
+.modal-area {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(168, 85, 247, 0.06);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+}
+
+.modal-area h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #c4b5fd;
+  margin-bottom: 10px;
+}
+
+.modal-area ul {
+  padding-left: 22px;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.modal-area li {
+  margin-bottom: 6px;
+}
+
+.modal-area .modal-gallery {
+  margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 20px;
+  }
+
+  .modal-title {
+    font-size: 24px;
+  }
 }
 
 @keyframes scaleIn {

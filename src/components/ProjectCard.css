@@ -1,14 +1,24 @@
 .project-card {
   position: relative;
-  background: rgba(15, 5, 30, 0.9);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, rgba(30, 12, 55, 0.85), rgba(12, 5, 28, 0.95));
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 20px;
   overflow: hidden;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  animation: projectFadeUp 0.6s ease both;
+}
+
+@keyframes projectFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .project-card:hover {
-  transform: translateY(-10px) scale(1.01);
+  transform: translateY(-8px);
+  border-color: rgba(168, 85, 247, 0.6);
   box-shadow:
     0 25px 60px rgba(0, 0, 0, 0.65),
     0 0 40px rgba(168, 85, 247, 0.35);
@@ -18,14 +28,11 @@
 .project-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at top,
-    rgba(168, 85, 247, 0.35),
-    transparent 70%
-  );
+  background: radial-gradient(circle at top, rgba(168, 85, 247, 0.3), transparent 70%);
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
+  z-index: 1;
 }
 
 .project-card:hover .project-glow {
@@ -35,49 +42,129 @@
 /* IMAGE */
 .project-image-wrapper {
   position: relative;
+  height: 200px;
   overflow: hidden;
+  background: #0b0418;
+}
+
+.project-image-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 5, 28, 0.85), transparent 55%);
+  pointer-events: none;
 }
 
 .project-image {
   width: 100%;
-  height: 190px;
+  height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
 
 .project-card:hover .project-image {
-  transform: scale(1.05);
+  transform: scale(1.06);
+}
+
+.project-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  color: rgba(216, 180, 254, 0.5);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(168, 85, 247, 0.35), transparent 60%),
+    linear-gradient(135deg, #1e0b3a, #0b0418);
+}
+
+.project-number {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 2;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #e9d5ff;
+  background: rgba(12, 5, 28, 0.6);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
 }
 
 /* CONTENT */
 .project-content {
-  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px 20px;
   position: relative;
-  z-index: 1;
+  z-index: 2;
+}
+
+.project-category {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.15);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  margin-bottom: 10px;
 }
 
 .project-title {
   font-size: 20px;
-  font-weight: 600;
-  color: #e9d5ff;
+  font-weight: 700;
+  color: #f3e8ff;
   margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.project-card:hover .project-title {
+  color: #d8b4fe;
 }
 
 .project-desc {
   font-size: 14px;
   color: #cbd5e1;
-  opacity: 0.9;
+  opacity: 0.85;
   line-height: 1.6;
-  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
 }
 
-/* CATEGORY */
-.project-category {
-  display: inline-block;
-  font-size: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
+.project-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.project-more {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
   background: rgba(168, 85, 247, 0.15);
   color: #d8b4fe;
   border: 1px solid rgba(168, 85, 247, 0.35);
+  transition: all 0.3s ease;
+}
+
+.project-card:hover .project-more {
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  color: #fff;
+  transform: translateX(4px);
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.6);
 }

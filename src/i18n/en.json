@@ -1,24 +1,18 @@
 {
   "heroTitle": "Backend Developer Intern",
   "heroDesc": "I build APIs, Servers, Databases and efficient backend systems.",
-
   "aboutSub": "Hi, I'm",
   "aboutName": "DevHiep",
-  "aboutRole": "Backend Developer",
-  "aboutDesc": "I enjoy building system logic, APIs and server-side solutions.",
-  "aboutItem1": "System thinking & optimization",
-  "aboutItem2": "Backend – REST API – Database",
-  "aboutItem3": "Continuous learning",
-
+  "aboutRole": "Full-stack Developer | Web Development & Automation",
+  "aboutDesc": "I build web applications from user interfaces to backend systems, APIs and databases. I focus on practical products, a good user experience and stable systems. I always aim to turn real problems into effective, scalable technical solutions.",
+  "aboutItem1": "Product Development: Building and deploying web applications from idea to real product.",
+  "aboutItem2": "Backend Engineering: Building RESTful APIs, designing databases and handling business logic with Node.js, NestJS, PostgreSQL.",
+  "aboutItem3": "Workflow Automation: Automating processes with n8n and integrating LLM APIs.",
   "skillsTitle": "Skills",
-
   "projectsTitle": "Projects",
-
   "contactBtn": "Contact Me",
   "downloadCV": "Download CV",
-
   "timelineTitle": "My Journey as a Developer",
-
   "timeline": [
     {
       "year": "2023",
@@ -39,6 +33,21 @@
       "year": "2025",
       "title": "Building Portfolio",
       "desc": "Completed personal portfolio, optimized UI/UX and system logic."
+    },
+    {
+      "year": "2026",
+      "title": "CafeLoop Project",
+      "desc": "Built a full-stack cafe discovery platform with React, Node.js and MongoDB Atlas, with filters for amenities, ratings and price."
+    },
+    {
+      "year": "2026",
+      "title": "Frontend Developer at Enao",
+      "desc": "Developed frontend features and payment integration for the LB project (May–Oct 2026); designed and operated n8n automation workflows for data processing and synchronization."
+    },
+    {
+      "year": "2026",
+      "title": "ENOLA Project",
+      "desc": "Built a table-booking app for customers and a staff management dashboard for restaurants with NestJS, PostgreSQL and Socket.IO."
     },
     {
       "year": "Future",

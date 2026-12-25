@@ -1,35 +1,51 @@
+import { FaArrowRight, FaCode } from "react-icons/fa"
 import "./ProjectCard.css"
+import { getImageUrl } from "../utils/image"
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+function ProjectCard({ project, index = 0, onClick }) {
+  const number = String(project.number ?? index + 1).padStart(2, "0")
 
-function ProjectCard({ project, onClick }) {
   return (
-    <div className="project-card" onClick={onClick}>
-
+    <div
+      className="project-card"
+      onClick={onClick}
+      style={{ animationDelay: `${index * 0.1}s` }}
+    >
       <div className="project-glow" />
 
-      {project.image && (
-        <div className="project-image-wrapper">
+      <div className="project-image-wrapper">
+        {project.image ? (
           <img
-            src={`${API_URL}/uploads/${project.image}`}
+            src={getImageUrl(project.image)}
             alt={project.title}
             className="project-image"
           />
-        </div>
-      )}
+        ) : (
+          <div className="project-image-placeholder">
+            <FaCode />
+          </div>
+        )}
+        <span className="project-number">{number}</span>
+      </div>
 
       <div className="project-content">
+        {project.category && (
+          <span className="project-category">
+            {project.category}
+          </span>
+        )}
+
         <h3 className="project-title">{project.title}</h3>
 
         <p className="project-desc">
           {project.description}
         </p>
 
-        {project.category && (
-          <span className="project-category">
-            {project.category}
+        <div className="project-footer">
+          <span className="project-more">
+            <FaArrowRight />
           </span>
-        )}
+        </div>
       </div>
     </div>
   )

@@ -1,24 +1,18 @@
 {
   "heroTitle": "Backend Developer Intern",
   "heroDesc": "Tôi xây dựng API, Server, Database và hệ thống Backend hiệu quả.",
-
   "aboutSub": "Xin chào, tôi là",
   "aboutName": "DevHiệp",
-  "aboutRole": "Backend Developer",
-  "aboutDesc": "Tôi yêu thích xây dựng logic hệ thống, API và giải pháp phía server.",
-  "aboutItem1": "Tư duy hệ thống & tối ưu",
-  "aboutItem2": "Backend – REST API – Database",
-  "aboutItem3": "Học hỏi mỗi ngày",
-
+  "aboutRole": "Full-stack Developer | Web Development & Automation",
+  "aboutDesc": "Tôi phát triển các ứng dụng web từ giao diện người dùng đến hệ thống Backend, API và cơ sở dữ liệu. Tập trung xây dựng những sản phẩm có tính ứng dụng thực tế, tối ưu trải nghiệm người dùng và đảm bảo hệ thống hoạt động ổn định. Tôi luôn hướng đến việc biến những bài toán thực tế thành các giải pháp công nghệ hiệu quả và có khả năng mở rộng.",
+  "aboutItem1": "Product Development: Phát triển và triển khai các ứng dụng web từ ý tưởng đến sản phẩm thực tế.",
+  "aboutItem2": "Backend Engineering: Xây dựng RESTful API, thiết kế Database và xử lý nghiệp vụ với Node.js, NestJS, PostgreSQL.",
+  "aboutItem3": "Workflow Automation: Tự động hóa quy trình với n8n và tích hợp LLM API.",
   "skillsTitle": "Kỹ năng",
-
   "projectsTitle": "Dự án",
-
   "contactBtn": "Liên hệ",
   "downloadCV": "Tải CV",
-
   "timelineTitle": "Hành trình trở thành Developer",
-
   "timeline": [
     {
       "year": "2023",
@@ -39,6 +33,21 @@
       "year": "2025",
       "title": "Xây dựng Portfolio",
       "desc": "Hoàn thiện portfolio cá nhân, tối ưu UI/UX & logic hệ thống."
+    },
+    {
+      "year": "2026",
+      "title": "Dự án CafeLoop",
+      "desc": "Xây dựng nền tảng tìm quán cà phê fullstack với React, Node.js và MongoDB Atlas, có bộ lọc theo tiện ích, đánh giá và giá."
+    },
+    {
+      "year": "2026",
+      "title": "Frontend Developer tại Enao",
+      "desc": "Phát triển giao diện Frontend và tích hợp thanh toán cho dự án LB (05–10/2026); thiết kế và vận hành luồng tự động hóa bằng n8n, xử lý và đồng bộ dữ liệu trên cơ sở dữ liệu."
+    },
+    {
+      "year": "2026",
+      "title": "Dự án ENOLA",
+      "desc": "Xây dựng ứng dụng đặt bàn cho khách và màn hình quản lý cho nhân viên nhà hàng với NestJS, PostgreSQL và Socket.IO."
     },
     {
       "year": "Future",

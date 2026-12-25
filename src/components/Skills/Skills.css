@@ -112,3 +112,40 @@
 .skill-card:hover .skill-icon {
   transform: scale(1.1);
 }
+
+/* GROUPS */
+.skill-group {
+  margin-bottom: 48px;
+}
+
+.skill-group-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #c4b5fd;
+  margin-bottom: 20px;
+  padding-left: 12px;
+  border-left: 3px solid #a855f7;
+}
+
+.skill-group .skills-grid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.skill-group .skill-card {
+  padding: 18px 12px;
+  border-radius: 12px;
+}
+
+.skill-group .skill-icon {
+  margin-bottom: 8px;
+}
+
+.skill-group .skill-name {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.skill-group .skill-level {
+  font-size: 12px;
+}

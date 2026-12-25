@@ -1,9 +1,11 @@
 import { useEffect, useState, useCallback } from "react"
 import { toast } from "react-toastify"
+import { FaPlus } from "react-icons/fa"
 import api from "../../utils/api"
 
 import ProjectModal from "./ProjectModal"
 import AdminProjectTable from "./AdminProjectTable"
+import "./AdminProjects.css"
 
 const AdminProjects = () => {
   const [projects, setProjects] = useState([])
@@ -24,6 +26,11 @@ const AdminProjects = () => {
   useEffect(() => {
     fetchProjects()
   }, [fetchProjects])
+
+  const closeModal = () => {
+    setEditingProject(null)
+    setOpenModal(false)
+  }
 
   const handleSubmit = async (formData) => {
     setLoading(true)
@@ -66,14 +73,14 @@ const AdminProjects = () => {
     setOpenModal(true)
   }
 
-  const closeModal = () => {
-    setEditingProject(null)
-    setOpenModal(false)
-  }
-
   return (
-    <div>
-      <button onClick={openAddModal}>+ Add Project</button>
+    <div className="proj-admin">
+      <div className="proj-toolbar">
+        <span className="proj-count">{projects.length} projects</span>
+        <button className="admin-btn-primary" onClick={openAddModal}>
+          <FaPlus /> New project
+        </button>
+      </div>
 
       <AdminProjectTable
         projects={projects}

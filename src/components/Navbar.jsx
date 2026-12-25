@@ -2,11 +2,9 @@ import "./Navbar.css"
 import { useContext } from "react"
 import { LanguageContext } from "../context/LanguageContext"
 import { logout } from "../utils/logout"
-import { useNavigate } from "react-router-dom"
 
 function Navbar() {
   const { lang, changeLanguage } = useContext(LanguageContext)
-  const navigate = useNavigate()
   const isLoggedIn = !!localStorage.getItem("token")
 
   return (
@@ -30,23 +28,22 @@ function Navbar() {
           {lang.toUpperCase()}
         </li>
 
+        {/* Admin: ảnh của bạn (bấm để đăng xuất) | Người xem: icon chung */}
         {isLoggedIn ? (
-          <>
-            <img
-              src="/user.png"
-              alt="User"
-              className="user-avatar"
-              onClick={logout}
-              title="Click to logout"
-            />
-          </>
+          <img
+            src="/me.png"
+            alt="Admin"
+            className="user-avatar"
+            onClick={logout}
+            title="Click to logout"
+          />
         ) : (
-          <button
-            className="logout-btn"
-            onClick={() => navigate("/login")}
-          >
-            Login
-          </button>
+          <img
+            src="/viewer-icon.png"
+            alt="Người xem"
+            className="user-avatar"
+            title="Người xem"
+          />
         )}
       </ul>
     </nav>

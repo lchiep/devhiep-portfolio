@@ -294,3 +294,16 @@
     font-size: 22px;
   }
 }
+
+.login-back {
+  display: block;
+  text-align: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #a5b4fc;
+  text-decoration: none;
+}
+
+.login-back:hover {
+  color: #c7d2fe;
+}
